@@ -1,251 +1,255 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Global Reset & Base ─────────────────────────────────── */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --bg-primary: #060d1a;
-  --bg-card: #0d1b36;
-  --bg-elevated: #0f1f3d;
-  --bg-border: #1e3a6e;
-  --apex-blue: #2563eb;
-  --apex-blue-bright: #3b82f6;
-  --emergency-red: #ef4444;
-  --traffic-clear: #22c55e;
-  --traffic-slow: #f59e0b;
-  --traffic-moderate: #f97316;
-  --traffic-heavy: #ef4444;
-}
+/* ─── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body, #root {
   height: 100%;
   width: 100%;
-  background-color: var(--bg-primary);
-  color: #f1f5f9;
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #111827;
+  color: #0f172a;
   overflow: hidden;
 }
 
-/* ─── Scrollbar ───────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ─── Floating cards ─────────────────────────────────────── */
+.float-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.1);
 }
-::-webkit-scrollbar-track {
-  background: #0a1628;
-}
-::-webkit-scrollbar-thumb {
-  background: #254d8e;
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
-}
-
-/* ─── APEX Component Classes ──────────────────────────────── */
-@layer components {
-  .apex-card {
-    @apply bg-navy-800 border border-surface-border rounded-xl shadow-card;
-  }
-
-  .apex-card-elevated {
-    @apply bg-navy-700 border border-surface-border rounded-xl shadow-elevated;
-  }
-
-  .apex-btn-primary {
-    @apply bg-apex-blue hover:bg-apex-blue-bright text-white font-semibold px-4 py-2 rounded-lg
-           transition-all duration-200 text-sm tracking-wide flex items-center gap-2
-           focus:outline-none focus:ring-2 focus:ring-apex-blue/50;
-  }
-
-  .apex-btn-emergency {
-    @apply bg-emergency-red hover:bg-emergency-red-bright text-white font-bold px-5 py-2.5 rounded-lg
-           transition-all duration-200 text-sm tracking-wider uppercase flex items-center gap-2
-           shadow-emergency focus:outline-none focus:ring-2 focus:ring-emergency-red/50;
-  }
-
-  .apex-btn-ghost {
-    @apply bg-transparent hover:bg-navy-700 border border-surface-border text-slate-300 
-           hover:text-white font-medium px-4 py-2 rounded-lg transition-all duration-200 text-sm
-           flex items-center gap-2 focus:outline-none;
-  }
-
-  .apex-badge {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold;
-  }
-
-  .demo-badge {
-    @apply inline-flex items-center gap-1 bg-amber-500/10 border border-amber-500/30 text-amber-400
-           text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider;
-  }
-
-  .nav-item {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white 
-           hover:bg-navy-700 transition-all duration-200 cursor-pointer text-sm font-medium;
-  }
-
-  .nav-item-active {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-white bg-apex-blue/20 
-           border border-apex-blue/30 text-sm font-semibold;
-  }
-
-  .status-dot {
-    @apply w-2 h-2 rounded-full inline-block;
-  }
-
-  .kpi-card {
-    @apply apex-card p-4 flex flex-col gap-2;
-  }
-
-  .section-label {
-    @apply text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500;
-  }
-
-  .value-large {
-    @apply text-3xl font-bold text-white tabular-nums;
-  }
-
-  .eta-display {
-    @apply text-2xl font-bold text-white tabular-nums;
-  }
+.float-card-lg {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.08);
 }
 
-/* ─── Emergency Pulse ─────────────────────────────────────── */
-.emergency-pulse {
-  position: relative;
-}
-.emergency-pulse::before {
-  content: '';
+/* ─── Map overlay panel ──────────────────────────────────── */
+.map-panel {
   position: absolute;
-  inset: -4px;
-  border-radius: inherit;
+  z-index: 20;
+  overflow: hidden;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a73e8;
+  color: white;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-primary:hover { background: #1557b0; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: transparent;
-  border: 2px solid var(--emergency-red);
-  animation: emergency-ring 1.5s ease-out infinite;
-  pointer-events: none;
+  color: #64748b;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-ghost:hover { background: #f1f5f9; }
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-icon:hover { background: #f1f5f9; color: #0f172a; }
+
+/* ─── Navigation ─────────────────────────────────────────── */
+.nav-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px;
+  color: #9ca3af;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  text-decoration: none;
+}
+.nav-item:hover { background: #1f2937; color: white; }
+.nav-item-active { background: #1a73e8 !important; color: white !important; }
+
+/* ─── Divider ────────────────────────────────────────────── */
+.divider { border-top: 1px solid #e2e8f0; }
+
+/* ─── Demo badge ─────────────────────────────────────────── */
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fffbeb;
+  color: #d97706;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid #fde68a;
 }
 
-@keyframes emergency-ring {
-  0% { opacity: 0.8; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.15); }
+/* ─── Section label ──────────────────────────────────────── */
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
 }
 
-/* ─── Route Path Animation ────────────────────────────────── */
+/* ─── Map container ──────────────────────────────────────── */
+.map-container {
+  background: #242f3e;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Route animation ────────────────────────────────────── */
 .route-path-animated {
   stroke-dasharray: 2000;
   stroke-dashoffset: 2000;
-  animation: draw-route 1.5s ease-out forwards;
+  animation: draw-route 1.4s ease-out forwards;
 }
-
 @keyframes draw-route {
   to { stroke-dashoffset: 0; }
 }
 
-/* ─── Map Grid ────────────────────────────────────────────── */
-.map-container {
-  background-color: #050e1d;
-  background-image: 
-    linear-gradient(rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* ─── Signal Blink ────────────────────────────────────────── */
-.signal-red-active {
-  animation: signal-blink 1s ease-in-out infinite;
-}
-
-@keyframes signal-blink {
-  0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(239, 68, 68, 0.8); }
-  50% { opacity: 0.6; box-shadow: 0 0 4px rgba(239, 68, 68, 0.3); }
-}
-
-/* ─── Ambulance Marker ────────────────────────────────────── */
+/* ─── Ambulance float ────────────────────────────────────── */
 .ambulance-marker {
   animation: ambulance-float 2s ease-in-out infinite;
-  filter: drop-shadow(0 4px 12px rgba(239, 68, 68, 0.6));
+  filter: drop-shadow(0 2px 6px rgba(234,67,53,0.45));
 }
-
 @keyframes ambulance-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+  50% { transform: translateY(-2px); }
 }
 
-/* ─── Notification ────────────────────────────────────────── */
-.notification-enter {
-  animation: slide-in-right 0.3s ease-out;
+/* ─── Pulse dot ──────────────────────────────────────────── */
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
 }
 
+/* ─── Ping slow ──────────────────────────────────────────── */
+.animate-ping-slow {
+  animation: ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ─── Spin ───────────────────────────────────────────────── */
+.animate-spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Slide-up ───────────────────────────────────────────── */
+.slide-up { animation: slide-up 0.25s ease-out; }
+@keyframes slide-up {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ─── Slide-in-right ─────────────────────────────────────── */
+.slide-in-right { animation: slide-in-right 0.25s ease-out; }
 @keyframes slide-in-right {
   from { transform: translateX(100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+  to   { transform: translateX(0); opacity: 1; }
 }
 
-/* ─── Simulation Step ─────────────────────────────────────── */
-.sim-step-active {
-  animation: sim-pulse 1s ease-in-out infinite;
-}
-
-@keyframes sim-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
-  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
-}
-
-/* ─── Traffic Heatmap ─────────────────────────────────────── */
-.heatmap-node {
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-.heatmap-node:hover {
-  transform: scale(1.3);
-  z-index: 10;
-}
-
-/* ─── Page Transitions ────────────────────────────────────── */
-.page-enter {
-  animation: fade-in 0.3s ease-out;
-}
-
+/* ─── Page enter ─────────────────────────────────────────── */
+.page-enter { animation: fade-in 0.2s ease-out; }
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-/* ─── Charts ──────────────────────────────────────────────── */
-.recharts-cartesian-grid-horizontal line,
-.recharts-cartesian-grid-vertical line {
-  stroke: rgba(30, 58, 110, 0.5) !important;
+/* ─── Modal backdrop ─────────────────────────────────────── */
+.modal-backdrop { background: rgba(0,0,0,0.5); }
+
+/* ─── Sim step pulse ─────────────────────────────────────── */
+.sim-step-active { animation: step-pulse 1s ease-in-out infinite; }
+@keyframes step-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26,115,232,0.3); }
+  50%       { box-shadow: 0 0 0 6px rgba(26,115,232,0); }
 }
+
+/* ─── Traffic helpers ────────────────────────────────────── */
+.traffic-clear    { color: #34a853; }
+.traffic-slow     { color: #fbbc04; }
+.traffic-moderate { color: #fa7b17; }
+.traffic-heavy    { color: #ea4335; }
+
+/* ─── bg-traffic-clear used in progress bars ─────────────── */
+.bg-traffic-clear    { background-color: #34a853 !important; }
+.bg-traffic-slow     { background-color: #fbbc04 !important; }
+.bg-traffic-moderate { background-color: #fa7b17 !important; }
+.bg-traffic-heavy    { background-color: #ea4335 !important; }
+
+/* ─── Recharts overrides ─────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line { stroke: #f1f5f9 !important; }
 .recharts-text {
-  fill: #64748b !important;
+  fill: #94a3b8 !important;
   font-size: 11px !important;
   font-family: 'Inter', sans-serif !important;
 }
 
-/* ─── Selection ───────────────────────────────────────────── */
-::selection {
-  background: rgba(37, 99, 235, 0.3);
-  color: white;
-}
+/* ─── Selection ──────────────────────────────────────────── */
+::selection { background: rgba(26,115,232,0.2); }
 
-/* ─── Tooltip ─────────────────────────────────────────────── */
-.apex-tooltip {
-  @apply absolute z-50 bg-navy-700 border border-surface-border rounded-lg shadow-elevated
-         px-3 py-2 text-xs text-slate-300 pointer-events-none whitespace-nowrap;
-}
-
-/* ─── Modal backdrop ──────────────────────────────────────── */
-.modal-backdrop {
-  background: rgba(6, 13, 26, 0.85);
-  backdrop-filter: blur(6px);
+/* ─── Popup arrow ────────────────────────────────────────── */
+.popup-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px; height: 6px;
+  background: white;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }

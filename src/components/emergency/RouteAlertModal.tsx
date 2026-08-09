@@ -1,6 +1,6 @@
-// ============================================================
-// RouteAlertModal — Congestion re-route alert dialog
-// ============================================================
+// ─────────────────────────────────────────────────────────────
+// RouteAlertModal — Clean congestion re-route modal
+// ─────────────────────────────────────────────────────────────
 import React from 'react';
 import { AlertTriangle, Navigation2, Clock, ArrowRight, X } from 'lucide-react';
 import type { RouteAlert } from '../../types';
@@ -12,95 +12,74 @@ interface RouteAlertModalProps {
   onKeepCurrent: () => void;
 }
 
-const RouteAlertModal: React.FC<RouteAlertModalProps> = ({
-  alert, isOpen, onSwitchRoute, onKeepCurrent
-}) => {
+const RouteAlertModal: React.FC<RouteAlertModalProps> = ({ alert, isOpen, onSwitchRoute, onKeepCurrent }) => {
   if (!isOpen || !alert) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center modal-backdrop">
-      <div className="w-full max-w-md mx-4 animate-slide-in-bottom">
-        <div className="apex-card-elevated border border-emergency-red/20 overflow-hidden">
+      <div className="w-full max-w-sm mx-4 slide-up">
+        <div className="bg-white rounded-2xl shadow-popup overflow-hidden">
           {/* Header */}
-          <div className="bg-emergency-red/10 border-b border-emergency-red/20 px-5 py-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emergency-red/15 border border-emergency-red/30 flex items-center justify-center flex-shrink-0">
-                <AlertTriangle size={20} className="text-emergency-red" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold text-white">Route Optimization Alert</h2>
-                <p className="text-xs text-slate-400 mt-0.5">New congestion detected on current route</p>
-              </div>
+          <div className="flex items-center gap-3 px-5 py-4 border-b border-app-border">
+            <div className="w-9 h-9 rounded-xl bg-emergency-bg flex items-center justify-center flex-shrink-0">
+              <AlertTriangle size={17} className="text-emergency" />
             </div>
+            <div>
+              <h2 className="text-sm font-bold text-app-text">Route Optimization Alert</h2>
+              <p className="text-xs text-app-muted">Congestion detected on current route</p>
+            </div>
+            <button onClick={onKeepCurrent} className="btn-icon w-7 h-7 ml-auto">
+              <X size={14} />
+            </button>
           </div>
 
-          {/* Body */}
+          {/* Content */}
           <div className="p-5 space-y-4">
-            {/* Congestion info */}
-            <div className="bg-emergency-red/5 border border-emergency-red/15 rounded-lg p-3">
-              <p className="text-[10px] text-slate-500 uppercase tracking-wide mb-1">Congestion Detected</p>
+            {/* Congestion */}
+            <div className="bg-emergency-bg rounded-lg p-3">
+              <p className="text-2xs text-app-muted uppercase tracking-wide mb-1">Congestion Detected</p>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-white">{alert.junction}</span>
-                <span className="text-xs font-bold text-emergency-red">+{alert.predictedDelay} min delay</span>
+                <span className="text-sm font-semibold text-app-text">{alert.junction}</span>
+                <span className="text-xs font-bold text-emergency">+{alert.predictedDelay} min</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Incident on <span className="text-white">{alert.currentRoute}</span> causing significant delay
-              </p>
             </div>
 
             {/* ETA comparison */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-navy-900 rounded-lg p-3 border border-surface-border text-center">
-                <p className="text-[10px] text-slate-500 uppercase mb-1">Current ETA</p>
-                <div className="flex items-end justify-center gap-1">
-                  <span className="text-2xl font-black text-emergency-red tabular-nums">{alert.currentEta}</span>
-                  <span className="text-sm text-slate-400 mb-0.5">min</span>
-                </div>
-                <p className="text-[10px] text-slate-500 mt-1">{alert.currentRoute}</p>
+              <div className="bg-app-bg rounded-xl p-3 text-center">
+                <p className="text-2xs text-app-muted uppercase mb-1">Current ETA</p>
+                <p className="text-2xl font-black text-emergency tabular-nums">{alert.currentEta}<span className="text-sm font-normal text-app-muted ml-1">min</span></p>
+                <p className="text-2xs text-app-muted mt-1">{alert.currentRoute}</p>
               </div>
-              <div className="bg-navy-900 rounded-lg p-3 border border-apex-blue/30 text-center">
-                <p className="text-[10px] text-apex-blue-bright uppercase mb-1">Alternate ETA</p>
-                <div className="flex items-end justify-center gap-1">
-                  <span className="text-2xl font-black text-white tabular-nums">{alert.alternativeEta}</span>
-                  <span className="text-sm text-slate-400 mb-0.5">min</span>
-                </div>
-                <p className="text-[10px] text-apex-blue-bright mt-1">{alert.recommendedRoute}</p>
+              <div className="bg-primary-bg rounded-xl p-3 text-center border border-primary/20">
+                <p className="text-2xs text-primary uppercase mb-1">Alternate ETA</p>
+                <p className="text-2xl font-black text-app-text tabular-nums">{alert.alternativeEta}<span className="text-sm font-normal text-app-muted ml-1">min</span></p>
+                <p className="text-2xs text-primary mt-1">{alert.recommendedRoute}</p>
               </div>
             </div>
 
             {/* Time saved */}
-            <div className="flex items-center justify-center gap-2 py-2 bg-traffic-clear/5 rounded-lg border border-traffic-clear/20">
-              <Clock size={14} className="text-traffic-clear" />
-              <span className="text-sm font-bold text-traffic-clear">
-                Save {alert.timeSaved} minutes by switching route
-              </span>
+            <div className="flex items-center justify-center gap-2 py-2 bg-green-50 rounded-lg border border-green-200">
+              <Clock size={13} className="text-traffic-clear" />
+              <span className="text-xs font-semibold text-traffic-clear">Save {alert.timeSaved} minutes by switching</span>
             </div>
 
             {/* Route change arrow */}
-            <div className="flex items-center justify-center gap-3 text-sm">
-              <span className="text-slate-400 font-medium">{alert.currentRoute}</span>
-              <ArrowRight size={16} className="text-apex-blue-bright" />
-              <span className="text-white font-bold">{alert.recommendedRoute}</span>
+            <div className="flex items-center justify-center gap-2 text-sm">
+              <span className="text-app-muted">{alert.currentRoute}</span>
+              <ArrowRight size={14} className="text-primary" />
+              <span className="font-semibold text-app-text">{alert.recommendedRoute}</span>
             </div>
           </div>
 
           {/* Actions */}
           <div className="px-5 pb-5 grid grid-cols-2 gap-3">
-            <button
-              id="keep-current-route"
-              onClick={onKeepCurrent}
-              className="apex-btn-ghost justify-center py-3"
-            >
-              <X size={15} />
-              KEEP CURRENT
+            <button id="keep-current-route" onClick={onKeepCurrent} className="btn-ghost justify-center py-2.5 border border-app-border rounded-lg">
+              Keep Current
             </button>
-            <button
-              id="switch-route"
-              onClick={onSwitchRoute}
-              className="apex-btn-primary justify-center py-3 font-bold"
-            >
-              <Navigation2 size={15} />
-              SWITCH ROUTE
+            <button id="switch-route" onClick={onSwitchRoute} className="btn-primary justify-center py-2.5 font-semibold">
+              <Navigation2 size={14} />
+              Switch Route
             </button>
           </div>
         </div>

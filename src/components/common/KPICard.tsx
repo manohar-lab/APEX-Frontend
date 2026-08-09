@@ -1,62 +1,39 @@
-// ============================================================
-// KPICard — Analytics KPI metric card
-// ============================================================
+// ─────────────────────────────────────────────────────────────
+// KPICard — Clean analytics metric card
+// ─────────────────────────────────────────────────────────────
 import React from 'react';
-import {
-  Clock, AlertTriangle, Route, TrendingUp, TrendingDown, Minus,
-  Activity, Shield, Zap, Navigation
-} from 'lucide-react';
+import { Clock, AlertTriangle, Route, TrendingUp, TrendingDown, Minus, Activity, Shield, Zap, Navigation } from 'lucide-react';
 import type { KPIMetric } from '../../types';
 
 const iconMap: Record<string, React.ReactNode> = {
-  Clock: <Clock size={20} />,
-  AlertTriangle: <AlertTriangle size={20} />,
-  Route: <Route size={20} />,
-  TrafficCone: <Shield size={20} />,
-  Activity: <Activity size={20} />,
-  Zap: <Zap size={20} />,
-  Navigation: <Navigation size={20} />,
+  Clock: <Clock size={18} />,
+  AlertTriangle: <AlertTriangle size={18} />,
+  Route: <Route size={18} />,
+  TrafficCone: <Shield size={18} />,
+  Activity: <Activity size={18} />,
+  Zap: <Zap size={18} />,
+  Navigation: <Navigation size={18} />,
 };
 
-interface KPICardProps {
-  metric: KPIMetric;
-}
-
-const KPICard: React.FC<KPICardProps> = ({ metric }) => {
-  const TrendIcon =
-    metric.trend === 'up' ? TrendingUp :
-    metric.trend === 'down' ? TrendingDown : Minus;
-
-  const trendColor =
-    metric.trend === 'up' ? 'text-emerald-400' :
-    metric.trend === 'down' ? 'text-red-400' : 'text-slate-400';
+const KPICard: React.FC<{ metric: KPIMetric }> = ({ metric }) => {
+  const TrendIcon = metric.trend === 'up' ? TrendingUp : metric.trend === 'down' ? TrendingDown : Minus;
+  const trendColor = metric.trend === 'up' ? 'text-traffic-clear' : metric.trend === 'down' ? 'text-traffic-heavy' : 'text-app-muted';
 
   return (
-    <div className="apex-card p-5 flex flex-col gap-3 hover:border-apex-blue/40 transition-colors duration-200">
-      {/* Header row */}
-      <div className="flex items-start justify-between">
-        <div
-          className="w-10 h-10 rounded-lg flex items-center justify-center"
-          style={{ backgroundColor: `${metric.color}18`, color: metric.color }}
-        >
-          {iconMap[metric.icon] ?? <Activity size={20} />}
+    <div className="bg-white rounded-xl p-4 shadow-float">
+      <div className="flex items-start justify-between mb-3">
+        <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${metric.color}18`, color: metric.color }}>
+          {iconMap[metric.icon] ?? <Activity size={18} />}
         </div>
-        <span className={`flex items-center gap-1 text-xs font-medium ${trendColor}`}>
-          <TrendIcon size={12} />
-          {metric.trendValue}
+        <span className={`flex items-center gap-0.5 text-xs font-medium ${trendColor}`}>
+          <TrendIcon size={11} />{metric.trendValue}
         </span>
       </div>
-
-      {/* Value */}
-      <div className="flex items-end gap-1.5">
-        <span className="text-3xl font-bold text-white tabular-nums">{metric.value}</span>
-        {metric.unit && (
-          <span className="text-sm text-slate-400 mb-1">{metric.unit}</span>
-        )}
+      <div className="flex items-end gap-1 mb-1">
+        <span className="text-2xl font-bold text-app-text tabular-nums">{metric.value}</span>
+        {metric.unit && <span className="text-xs text-app-muted mb-0.5">{metric.unit}</span>}
       </div>
-
-      {/* Label */}
-      <p className="text-xs text-slate-400 font-medium leading-tight">{metric.label}</p>
+      <p className="text-xs text-app-muted font-medium">{metric.label}</p>
     </div>
   );
 };

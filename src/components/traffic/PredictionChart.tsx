@@ -15,27 +15,13 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   const congestion = (payload[0]?.value as number) ?? 0;
   const delay = (payload[1]?.value as number) ?? 0;
-  const level =
-    congestion > 80 ? { label: 'Critical', color: '#ef4444' } :
-    congestion > 60 ? { label: 'Heavy', color: '#f97316' } :
-    congestion > 40 ? { label: 'Moderate', color: '#f59e0b' } :
-    { label: 'Light', color: '#22c55e' };
 
   return (
-    <div className="bg-navy-800 border border-surface-border rounded-lg px-3 py-2.5 shadow-elevated">
-      <p className="text-xs font-bold text-white mb-1">{label}</p>
-      <div className="space-y-1">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: level.color }} />
-          <span className="text-[11px] text-slate-300">Congestion: <span className="text-white font-semibold">{congestion}%</span></span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-slate-500" />
-          <span className="text-[11px] text-slate-300">Delay: <span className="text-amber-400 font-semibold">+{delay} min</span></span>
-        </div>
-        <div className="text-[10px] font-semibold mt-1" style={{ color: level.color }}>
-          {level.label}
-        </div>
+    <div className="bg-white border border-app-border rounded-lg px-3 py-2 shadow-float">
+      <p className="text-xs font-semibold text-app-text mb-1">{label}</p>
+      <div className="space-y-0.5">
+        <p className="text-xs text-app-muted">Congestion: <span className="font-semibold text-app-text">{congestion}%</span></p>
+        <p className="text-xs text-app-muted">Delay: <span className="font-semibold text-traffic-moderate">+{delay} min</span></p>
       </div>
     </div>
   );
@@ -66,48 +52,16 @@ const PredictionChart: React.FC<PredictionChartProps> = ({ data, currentHour = 5
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(30,58,110,0.4)" />
-          <XAxis
-            dataKey="hour"
-            tick={{ fill: '#475569', fontSize: 9, fontFamily: 'Inter' }}
-            tickLine={false}
-            axisLine={{ stroke: 'rgba(30,58,110,0.5)' }}
-          />
-          <YAxis
-            tick={{ fill: '#475569', fontSize: 9, fontFamily: 'Inter' }}
-            tickLine={false}
-            axisLine={false}
-            domain={[0, 100]}
-          />
+          <XAxis dataKey="hour" tick={{ fill: '#94a3b8', fontSize: 9 }} tickLine={false} axisLine={false} />
+          <YAxis tick={{ fill: '#94a3b8', fontSize: 9 }} tickLine={false} axisLine={false} domain={[0, 100]} />
           <Tooltip content={<CustomTooltip />} />
           {currentLabel && (
-            <ReferenceLine
-              x={currentLabel}
-              stroke="#3b82f6"
-              strokeWidth={1.5}
-              strokeDasharray="4 2"
-              label={{ value: 'NOW', position: 'top', fill: '#3b82f6', fontSize: 8, fontFamily: 'Inter' }}
+            <ReferenceLine x={currentLabel} stroke="#1a73e8" strokeWidth={1.5} strokeDasharray="4 2"
+              label={{ value: 'NOW', position: 'top', fill: '#1a73e8', fontSize: 8 }}
             />
           )}
-          <Area
-            type="monotone"
-            dataKey="congestion"
-            stroke="#ef4444"
-            strokeWidth={2}
-            fill="url(#congGrad)"
-            name="Congestion"
-            dot={false}
-            activeDot={{ r: 4, fill: '#ef4444', stroke: '#0f1f3d', strokeWidth: 2 }}
-          />
-          <Area
-            type="monotone"
-            dataKey="delay"
-            stroke="#f59e0b"
-            strokeWidth={1.5}
-            fill="url(#delayGrad)"
-            name="Delay (min)"
-            dot={false}
-            activeDot={{ r: 3, fill: '#f59e0b', stroke: '#0f1f3d', strokeWidth: 2 }}
-          />
+          <Area type="monotone" dataKey="congestion" stroke="#ea4335" strokeWidth={2} fill="url(#congGrad)" name="Congestion" dot={false} activeDot={{ r: 3, fill: '#ea4335', stroke: 'white', strokeWidth: 2 }} />
+          <Area type="monotone" dataKey="delay" stroke="#fa7b17" strokeWidth={1.5} fill="url(#delayGrad)" name="Delay (min)" dot={false} activeDot={{ r: 3, fill: '#fa7b17', stroke: 'white', strokeWidth: 2 }} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

@@ -1,200 +1,208 @@
-// ============================================================
-// TrafficIntelligence — ML Traffic Prediction page
-// ============================================================
+// ─────────────────────────────────────────────────────────────
+// TrafficIntelligence — Clean map-style traffic heatmap
+// ─────────────────────────────────────────────────────────────
 import React, { useState } from 'react';
-import { Activity, MapPin, Info } from 'lucide-react';
+import { Brain, X, TrendingUp } from 'lucide-react';
 import { mockJunctions } from '../data/mockJunctions';
-import JunctionCard from '../components/traffic/JunctionCard';
+import PredictionChart from '../components/traffic/PredictionChart';
 import type { Junction } from '../types';
-import { trafficStatusColor } from '../utils/formatters';
 
-const W = 900, H = 500;
+const W = 900, H = 540;
+
+// Google Maps night palette (reuse from map)
+const C = {
+  bg: '#242f3e', road: '#38414e', roadStroke: '#212a37',
+  major: '#4a5163', label: '#8d9199', labelFaint: '#5c6370',
+  water: '#17263c', park: '#1d3028',
+};
+
+const trafficColor = (status: string) => {
+  if (status === 'clear')    return '#34a853';
+  if (status === 'slow')     return '#fbbc04';
+  if (status === 'moderate') return '#fa7b17';
+  if (status === 'heavy')    return '#ea4335';
+  return '#9c27b0';
+};
+
+const roads2 = [
+  'M 80 205 L 200 198 L 320 192 L 460 185 L 600 180 L 700 176',
+  'M 80 255 L 200 248 L 330 242 L 460 236 L 580 230',
+  'M 80 308 L 150 305 L 230 300 L 320 294 L 420 282 L 500 268',
+  'M 185 350 L 280 372 L 385 394 L 490 415 L 610 436 L 730 455',
+  'M 505 72 L 525 130 L 548 192 L 570 255 L 595 318 L 620 382 L 645 445',
+  'M 710 72 L 748 165 L 778 265 L 800 365 L 795 455',
+  'M 608 72 L 650 130 L 712 205 L 762 280',
+];
+
+const areas2 = [
+  { d: 'M 100 120 L 220 120 L 220 175 L 100 175 Z', fill: C.park },
+  { d: 'M 290 130 L 360 130 L 360 175 L 290 175 Z', fill: C.water },
+];
 
 const TrafficIntelligence: React.FC = () => {
   const [selectedJunction, setSelectedJunction] = useState<Junction>(mockJunctions[0]);
+  const [panelOpen, setPanelOpen] = useState(true);
+
+  const col = trafficColor(selectedJunction.currentStatus);
 
   return (
-    <div className="flex h-full overflow-hidden page-enter">
-      {/* ── Left: Heatmap ── */}
-      <div className="flex-1 flex flex-col min-w-0 p-4 overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-3 flex-shrink-0">
-          <div>
-            <div className="flex items-center gap-2">
-              <Activity size={16} className="text-apex-blue-bright" />
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">Traffic Intelligence</h2>
-              <span className="demo-badge">Demo ML Data</span>
-            </div>
-            <p className="text-[11px] text-slate-500 mt-0.5">
-              Click a junction to view ML congestion predictions. Data is simulated.
-            </p>
-          </div>
+    <div className="relative flex-1 overflow-hidden page-enter">
+      {/* ── Full-screen map ── */}
+      <div className="map-container absolute inset-0">
+        <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
+          <rect width={W} height={H} fill={C.bg} />
+          {areas2.map((a, i) => <path key={i} d={a.d} fill={a.fill} />)}
+          {roads2.map((d, i) => (
+            <g key={i}>
+              <path d={d} stroke={C.roadStroke} strokeWidth={i < 3 ? 7 : 4} fill="none" strokeLinecap="round" />
+              <path d={d} stroke={C.road} strokeWidth={i < 3 ? 5 : 2.5} fill="none" strokeLinecap="round" />
+            </g>
+          ))}
 
-          {/* Legend */}
-          <div className="flex items-center gap-3">
-            {[
-              { label: 'Clear', color: '#22c55e' },
-              { label: 'Slow', color: '#f59e0b' },
-              { label: 'Heavy', color: '#ef4444' },
-              { label: 'Critical', color: '#7c3aed' },
-            ].map(({ label, color }) => (
-              <div key={label} className="flex items-center gap-1.5">
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} />
-                <span className="text-[10px] text-slate-400">{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Map area */}
-        <div className="flex-1 map-container rounded-xl border border-surface-border relative overflow-hidden min-h-0">
-          <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
-            {/* Background blocks */}
-            <rect x="60" y="50" width="220" height="160" rx="4" fill="rgba(15,31,61,0.5)" stroke="rgba(30,58,110,0.2)" strokeWidth="0.5" />
-            <rect x="380" y="60" width="280" height="200" rx="4" fill="rgba(15,31,61,0.45)" stroke="rgba(30,58,110,0.2)" strokeWidth="0.5" />
-            <rect x="250" y="310" width="320" height="150" rx="4" fill="rgba(15,31,61,0.4)" stroke="rgba(30,58,110,0.2)" strokeWidth="0.5" />
-            <rect x="680" y="60" width="190" height="390" rx="4" fill="rgba(15,31,61,0.35)" stroke="rgba(30,58,110,0.2)" strokeWidth="0.5" />
-
-            {/* Roads */}
-            {[
-              'M 80 200 L 200 195 L 320 190 L 440 185 L 580 180 L 680 178',
-              'M 80 260 L 200 252 L 320 246 L 440 240 L 560 235',
-              'M 80 310 L 140 308 L 220 305 L 300 298 L 380 285 L 450 272',
-              'M 200 350 L 290 375 L 390 395 L 490 415 L 600 435 L 720 450',
-              'M 500 60 L 520 130 L 545 190 L 570 260 L 600 330 L 630 400',
-              'M 700 60 L 720 150 L 748 250 L 765 350 L 760 440',
-              'M 600 60 L 640 120 L 700 200 L 750 280',
-            ].map((d, i) => (
-              <g key={i}>
-                <path d={d} stroke="rgba(30,58,110,0.5)" strokeWidth={5} fill="none" strokeLinecap="round" />
-                <path d={d} stroke="rgba(22,41,82,0.8)" strokeWidth={3} fill="none" strokeLinecap="round" />
-              </g>
-            ))}
-
-            {/* Area labels */}
-            {[
-              { x: 150, y: 130, t: 'Central Bengaluru' },
-              { x: 500, y: 130, t: 'East Bengaluru' },
-              { x: 380, y: 450, t: 'South Bengaluru' },
-              { x: 750, y: 100, t: 'Whitefield' },
-            ].map(({ x, y, t }) => (
-              <text key={t} x={x} y={y} textAnchor="middle" fill="rgba(71,85,105,0.5)" fontSize="9" fontFamily="Inter, sans-serif">{t}</text>
-            ))}
-
-            {/* Junction heatmap nodes */}
-            {mockJunctions.map(junction => {
-              const isSelected = junction.id === selectedJunction?.id;
-              const color = trafficStatusColor(junction.currentStatus);
-              const size = isSelected ? 18 : 13;
-              return (
-                <g
-                  key={junction.id}
-                  className="heatmap-node"
-                  onClick={() => setSelectedJunction(junction)}
+          {/* Junction markers */}
+          {mockJunctions.map(j => {
+            const isActive = j.id === selectedJunction.id;
+            const c = trafficColor(j.currentStatus);
+            const r = isActive ? 16 : 11;
+            return (
+              <g
+                key={j.id}
+                className="cursor-pointer"
+                onClick={() => { setSelectedJunction(j); setPanelOpen(true); }}
+              >
+                {/* Outer ring (active) */}
+                {isActive && (
+                  <circle cx={j.svgPosition.x} cy={j.svgPosition.y} r={26} fill={c} opacity={0.12} className="animate-ping-slow" />
+                )}
+                {/* Circle */}
+                <circle cx={j.svgPosition.x} cy={j.svgPosition.y} r={r + 4} fill={c} opacity={0.15} />
+                <circle
+                  cx={j.svgPosition.x} cy={j.svgPosition.y} r={r}
+                  fill={c} opacity={0.85}
+                  stroke={isActive ? 'white' : 'rgba(255,255,255,0.2)'}
+                  strokeWidth={isActive ? 2 : 1}
+                />
+                {/* Short name */}
+                <text
+                  x={j.svgPosition.x} y={j.svgPosition.y + r + 12}
+                  textAnchor="middle" fill={isActive ? 'white' : C.label}
+                  fontSize={isActive ? '8.5' : '7.5'} fontFamily="Inter,sans-serif"
+                  fontWeight={isActive ? '600' : '400'}
                 >
-                  {/* Outer glow */}
-                  <circle
-                    cx={junction.svgPosition.x}
-                    cy={junction.svgPosition.y}
-                    r={isSelected ? 26 : 20}
-                    fill={color}
-                    opacity={isSelected ? 0.12 : 0.07}
-                    className={isSelected ? 'animate-ping-slow' : ''}
-                  />
-                  {/* Main circle */}
-                  <circle
-                    cx={junction.svgPosition.x}
-                    cy={junction.svgPosition.y}
-                    r={size}
-                    fill={color}
-                    opacity={0.2}
-                    stroke={color}
-                    strokeWidth={isSelected ? 2 : 1.5}
-                  />
-                  {/* Inner dot */}
-                  <circle
-                    cx={junction.svgPosition.x}
-                    cy={junction.svgPosition.y}
-                    r={size * 0.4}
-                    fill={color}
-                    opacity={0.9}
-                  />
-                  {/* Label */}
-                  <text
-                    x={junction.svgPosition.x}
-                    y={junction.svgPosition.y + size + 10}
-                    textAnchor="middle"
-                    fill={isSelected ? 'white' : 'rgba(100,116,139,0.8)'}
-                    fontSize={isSelected ? "8.5" : "7.5"}
-                    fontFamily="Inter, sans-serif"
-                    fontWeight={isSelected ? "700" : "400"}
-                  >
-                    {junction.name.split(' ')[0]}
-                  </text>
-                  {/* Selected ring */}
-                  {isSelected && (
-                    <circle
-                      cx={junction.svgPosition.x}
-                      cy={junction.svgPosition.y}
-                      r={size + 5}
-                      fill="none"
-                      stroke={color}
-                      strokeWidth={1.5}
-                      strokeDasharray="4 3"
-                    />
-                  )}
-                </g>
-              );
-            })}
+                  {j.name.split(' ')[0]}
+                </text>
+              </g>
+            );
+          })}
 
-            {/* DEMO watermark */}
-            <text x={W/2} y={H-8} textAnchor="middle" fill="rgba(37,99,235,0.1)" fontSize="8" fontFamily="Inter, sans-serif" fontWeight="700" letterSpacing="3">
-              APEX TRAFFIC INTELLIGENCE — DEMO ML VISUALIZATION
-            </text>
-          </svg>
+          <text x={W / 2} y={H - 8} textAnchor="middle" fill="rgba(141,145,153,0.08)" fontSize="9" fontFamily="Inter,sans-serif" letterSpacing="4">
+            APEX TRAFFIC INTELLIGENCE — DEMO ML
+          </text>
+        </svg>
+      </div>
 
-          {/* Junction count overlay */}
-          <div className="absolute top-3 left-3 flex items-center gap-2 bg-navy-900/90 border border-surface-border rounded-lg px-3 py-1.5">
-            <MapPin size={11} className="text-apex-blue-bright" />
-            <span className="text-xs text-slate-300">{mockJunctions.length} junctions monitored</span>
-          </div>
+      {/* ── Top-left badge ── */}
+      <div className="map-panel absolute top-3 left-3 px-3 py-2 flex items-center gap-2">
+        <Brain size={14} className="text-primary" />
+        <span className="text-xs font-semibold text-app-text">Traffic Intelligence</span>
+        <span className="demo-badge ml-1">Demo ML</span>
+      </div>
 
-          {/* Time indicator */}
-          <div className="absolute top-3 right-3 demo-badge">
-            ⏱ Peak Hour Analysis
-          </div>
+      {/* ── Legend (top-right) ── */}
+      <div className="map-panel absolute top-3 right-3 px-3 py-2">
+        <div className="flex items-center gap-3">
+          {[
+            { label: 'Clear', c: '#34a853' },
+            { label: 'Slow', c: '#fbbc04' },
+            { label: 'Heavy', c: '#ea4335' },
+            { label: 'Critical', c: '#9c27b0' },
+          ].map(({ label, c }) => (
+            <div key={label} className="flex items-center gap-1.5">
+              <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: c }} />
+              <span className="text-xs text-app-muted">{label}</span>
+            </div>
+          ))}
         </div>
+      </div>
 
-        {/* Junction list pills */}
-        <div className="flex gap-2 mt-3 overflow-x-auto flex-shrink-0 pb-1">
+      {/* ── Junction filter pills ── */}
+      <div className="absolute bottom-3 left-3 right-3 flex items-end gap-2">
+        <div className="flex gap-1.5 overflow-x-auto pb-1 flex-1">
           {mockJunctions.map(j => (
             <button
               key={j.id}
-              onClick={() => setSelectedJunction(j)}
-              className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all duration-200 ${
-                j.id === selectedJunction?.id
-                  ? 'border-apex-blue/50 bg-apex-blue/10 text-white'
-                  : 'border-surface-border bg-navy-800 text-slate-400 hover:border-slate-500'
+              onClick={() => { setSelectedJunction(j); setPanelOpen(true); }}
+              className={`flex-shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${
+                j.id === selectedJunction.id
+                  ? 'bg-white text-app-text border-transparent shadow-float'
+                  : 'bg-black/30 text-gray-300 border-white/10 hover:bg-black/50'
               }`}
             >
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: trafficStatusColor(j.currentStatus) }} />
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: trafficColor(j.currentStatus) }} />
               {j.name.split(' ')[0]}
             </button>
           ))}
         </div>
       </div>
 
-      {/* ── Right: Detail panel ── */}
-      <div className="w-[320px] flex-shrink-0 border-l border-surface-border p-3 flex flex-col overflow-hidden">
-        {selectedJunction ? (
-          <JunctionCard junction={selectedJunction} />
-        ) : (
-          <div className="flex-1 flex flex-col items-center justify-center text-center">
-            <Info size={24} className="text-slate-600 mb-3" />
-            <p className="text-sm text-slate-500">Click a junction on the map to view congestion prediction details</p>
+      {/* ── Detail Panel (right side, slides in) ── */}
+      {panelOpen && (
+        <div className="map-panel absolute top-3 right-3 w-72 mt-10 slide-in-right" style={{ top: '52px' }}>
+          <div className="px-4 py-3 border-b border-app-border flex items-start justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: col }} />
+                <h3 className="text-sm font-bold text-app-text">{selectedJunction.name}</h3>
+              </div>
+              <p className="text-xs text-app-muted mt-0.5 font-mono">
+                {selectedJunction.lat.toFixed(4)}°N, {selectedJunction.lng.toFixed(4)}°E
+              </p>
+            </div>
+            <button onClick={() => setPanelOpen(false)} className="btn-icon w-6 h-6 ml-2">
+              <X size={13} />
+            </button>
           </div>
-        )}
-      </div>
+
+          <div className="px-4 py-3 space-y-3">
+            {/* Stats */}
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { label: 'Status', value: selectedJunction.currentStatus, highlight: trafficColor(selectedJunction.currentStatus) },
+                { label: 'Expected delay', value: `+${selectedJunction.expectedDelay} min` },
+                { label: 'ML confidence', value: `${selectedJunction.predictionConfidence}%` },
+                { label: 'Peak window', value: selectedJunction.predictionWindow },
+              ].map(({ label, value, highlight }) => (
+                <div key={label} className="bg-app-bg rounded-lg p-2">
+                  <p className="text-2xs text-app-muted uppercase tracking-wide">{label}</p>
+                  <p className="text-xs font-semibold mt-0.5 capitalize" style={{ color: highlight ?? '#0f172a' }}>{value}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Chart */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-xs font-semibold text-app-text flex items-center gap-1">
+                  <TrendingUp size={11} className="text-app-muted" />
+                  Hourly Congestion
+                </p>
+                <span className="demo-badge">ML Output</span>
+              </div>
+              <PredictionChart data={selectedJunction.hourlyPredictions} />
+            </div>
+
+            {/* Warning */}
+            {selectedJunction.predictionConfidence > 85 && selectedJunction.expectedDelay > 5 && (
+              <div className="bg-emergency-bg border border-emergency-bg-border rounded-lg px-3 py-2">
+                <p className="text-xs font-semibold text-emergency mb-0.5">Peak Warning</p>
+                <p className="text-xs text-app-muted leading-snug">
+                  Critical congestion expected during {selectedJunction.predictionWindow}. APEX routing avoids this junction.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
