@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "hosp-0",
+    "name": "Apollo Hospital",
+    "shortName": "Apollo",
+    "address": "Bannerghatta Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.89632,
+      "lng": 77.5983495
+    },
+    "distance": 2.6,
+    "eta": 6,
+    "trafficStatus": "clear",
+    "bedAvailability": 51,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-1",
+    "name": "Dr. Ambedkar Medical College Hospital",
+    "shortName": "Dr. Ambedkar Medical College",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 13.0248621,
+      "lng": 77.6139585
+    },
+    "distance": 5.3,
+    "eta": 13,
+    "trafficStatus": "clear",
+    "bedAvailability": 74,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-2",
+    "name": "Emergency Block , NIMHANS",
+    "shortName": "Emergency Block , NIMHANS",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9403849,
+      "lng": 77.5945391
+    },
+    "distance": 5.5,
+    "eta": 6,
+    "trafficStatus": "clear",
+    "bedAvailability": 30,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-3",
+    "name": "Fortis Hospitals Limited, Bengaluru Urban",
+    "shortName": "Fortis",
+    "address": "Cunningham Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9884932,
+      "lng": 77.5945504
+    },
+    "distance": 1.1,
+    "eta": 7,
+    "trafficStatus": "slow",
+    "bedAvailability": 75,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-4",
+    "name": "Fortis Hospitals, Bannerghatta Road",
+    "shortName": "Fortis",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.8947511,
+      "lng": 77.5985816
+    },
+    "distance": 4.3,
+    "eta": 11,
+    "trafficStatus": "heavy",
+    "bedAvailability": 32,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-5",
+    "name": "Gurushree Hitech Multispeciality Hospital",
+    "shortName": "Gurushree Hitech Multispeciality",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9593144,
+      "lng": 77.5265054
+    },
+    "distance": 1.4,
+    "eta": 14,
+    "trafficStatus": "heavy",
+    "bedAvailability": 57,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-6",
+    "name": "Hosmat Hospital",
+    "shortName": "Hosmat",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9691251,
+      "lng": 77.6133228
+    },
+    "distance": 5.9,
+    "eta": 11,
+    "trafficStatus": "clear",
+    "bedAvailability": 47,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-7",
+    "name": "K R Puram Super Speciality Hospital",
+    "shortName": "K R Puram Super",
+    "address": "3rd Main Road, Old Extension, Krishnarajapuram, Near Indane Gas",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 13.0110115,
+      "lng": 77.6935975
+    },
+    "distance": 3.7,
+    "eta": 11,
+    "trafficStatus": "slow",
+    "bedAvailability": 62,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-8",
+    "name": "Kidwai Memorial Institute of Oncology",
+    "shortName": "Kidwai Memorial Institute of Oncology",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.936526,
+      "lng": 77.5981388
+    },
+    "distance": 4,
+    "eta": 5,
+    "trafficStatus": "clear",
+    "bedAvailability": 67,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-9",
+    "name": "Manipal Hospital",
+    "shortName": "Manipal",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 13.050953,
+      "lng": 77.5938654
+    },
+    "distance": 1.9,
+    "eta": 6,
+    "trafficStatus": "moderate",
+    "bedAvailability": 58,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-10",
+    "name": "Manipal Hospital Yeshwantpur",
+    "shortName": "Manipal",
+    "address": "Brigade Gateway, Beside Metro Cash and Carry West, Malleshwaram",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 13.0142942,
+      "lng": 77.5560784
+    },
+    "distance": 4.8,
+    "eta": 8,
+    "trafficStatus": "moderate",
+    "bedAvailability": 31,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-11",
+    "name": "Manipal Hospital, Bengaluru Urban",
+    "shortName": "Manipal",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9587074,
+      "lng": 77.6490296
+    },
+    "distance": 3.1,
+    "eta": 5,
+    "trafficStatus": "clear",
+    "bedAvailability": 78,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-12",
+    "name": "Manipal Hospitals",
+    "shortName": "Manipal",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9583496,
+      "lng": 77.7454332
+    },
+    "distance": 5.9,
+    "eta": 9,
+    "trafficStatus": "clear",
+    "bedAvailability": 50,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-13",
+    "name": "Manipal Hospitals",
+    "shortName": "Manipal",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9199685,
+      "lng": 77.6652549
+    },
+    "distance": 5.6,
+    "eta": 10,
+    "trafficStatus": "moderate",
+    "bedAvailability": 40,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-14",
+    "name": "Manipal Hospitals Whitefield",
+    "shortName": "Manipal",
+    "address": "Whitefield Main Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9880712,
+      "lng": 77.7286414
+    },
+    "distance": 4.7,
+    "eta": 7,
+    "trafficStatus": "clear",
+    "bedAvailability": 30,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-15",
+    "name": "Radhakrishna Multispeciality Hospital",
+    "shortName": "Radhakrishna Multispeciality",
+    "address": "Sunrise Towers, 30th crs JP Rd. Girinagar.,opp Canara Bank",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9409612,
+      "lng": 77.5455617
+    },
+    "distance": 2.2,
+    "eta": 5,
+    "trafficStatus": "clear",
+    "bedAvailability": 23,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-16",
+    "name": "Sagar Hospitals",
+    "shortName": "Sagar",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9279005,
+      "lng": 77.5998446
+    },
+    "distance": 2.9,
+    "eta": 8,
+    "trafficStatus": "clear",
+    "bedAvailability": 77,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-17",
+    "name": "Sri Jayadeva Institute Of Cardiology",
+    "shortName": "Sri Jayadeva Institute Of Cardiology",
+    "address": "Bannerghatta Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.918526,
+      "lng": 77.599254
+    },
+    "distance": 2.8,
+    "eta": 9,
+    "trafficStatus": "slow",
+    "bedAvailability": 54,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-18",
+    "name": "Victoria Hospital",
+    "shortName": "Victoria",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9634957,
+      "lng": 77.5736948
+    },
+    "distance": 4.6,
+    "eta": 13,
+    "trafficStatus": "clear",
+    "bedAvailability": 50,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-19",
+    "name": "Vittala International Institute Of Ophthalmology, Hosakerehalli",
+    "shortName": "Vittala International Institute Of Ophthalmology, Hosakerehalli",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9308127,
+      "lng": 77.5412224
+    },
+    "distance": 4,
+    "eta": 13,
+    "trafficStatus": "moderate",
+    "bedAvailability": 23,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-20",
+    "name": "Baptist Hospital",
+    "shortName": "Baptist",
+    "address": "Bellary Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 13.0347249,
+      "lng": 77.5901708
+    },
+    "distance": 5.2,
+    "eta": 7,
+    "trafficStatus": "heavy",
+    "bedAvailability": 41,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-21",
+    "name": "Bhagwan Mahaveer Jain Hospital",
+    "shortName": "Bhagwan Mahaveer Jain",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9914884,
+      "lng": 77.5952993
+    },
+    "distance": 4.5,
+    "eta": 13,
+    "trafficStatus": "slow",
+    "bedAvailability": 37,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-22",
+    "name": "Blossoms Hospital",
+    "shortName": "Blossoms",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9064393,
+      "lng": 77.6308237
+    },
+    "distance": 2.2,
+    "eta": 7,
+    "trafficStatus": "heavy",
+    "bedAvailability": 24,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-23",
+    "name": "Brookefield Hospital(A Unit Of Sanjeevani Hospital)",
+    "shortName": "Brookefield",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9668213,
+      "lng": 77.7168891
+    },
+    "distance": 2.8,
+    "eta": 14,
+    "trafficStatus": "clear",
+    "bedAvailability": 25,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-24",
+    "name": "Chinmaya Mission Hospital",
+    "shortName": "Chinmaya Mission",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9779337,
+      "lng": 77.6461885
+    },
+    "distance": 6,
+    "eta": 7,
+    "trafficStatus": "clear",
+    "bedAvailability": 62,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-25",
+    "name": "Cloud Nine",
+    "shortName": "Cloud Nine",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9156928,
+      "lng": 77.6752029
+    },
+    "distance": 5.3,
+    "eta": 11,
+    "trafficStatus": "heavy",
+    "bedAvailability": 60,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-26",
+    "name": "Cloudnine Hospital",
+    "shortName": "Cloudnine",
+    "address": "Narayana Nagar, 1st Block, Doddakallasandra Village, Kanakapura Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.8832909,
+      "lng": 77.5500857
+    },
+    "distance": 4.1,
+    "eta": 7,
+    "trafficStatus": "slow",
+    "bedAvailability": 37,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-27",
+    "name": "Dasappa Maternity Hospital",
+    "shortName": "Dasappa Maternity",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9643477,
+      "lng": 77.5845256
+    },
+    "distance": 2.5,
+    "eta": 7,
+    "trafficStatus": "moderate",
+    "bedAvailability": 37,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-28",
+    "name": "DG Hospital",
+    "shortName": "DG",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9206648,
+      "lng": 77.5598673
+    },
+    "distance": 5.9,
+    "eta": 5,
+    "trafficStatus": "slow",
+    "bedAvailability": 52,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-29",
+    "name": "Dr Lal PathLabs",
+    "shortName": "Dr Lal PathLabs",
+    "address": "Ground Floor, 1st Phase, 2nd Stage, Oppo. Ias Colony Ground, BTM Layout, Mahadeshwara Nagar, Stage 2, BTM 2nd Stage",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.924274,
+      "lng": 77.5680927
+    },
+    "distance": 5.2,
+    "eta": 13,
+    "trafficStatus": "heavy",
+    "bedAvailability": 67,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-30",
+    "name": "Employees' State Insurance Corporation Model Hospital",
+    "shortName": "Employees' State Insurance Corporation Model",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9909528,
+      "lng": 77.5534579
+    },
+    "distance": 1.7,
+    "eta": 8,
+    "trafficStatus": "heavy",
+    "bedAvailability": 21,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-31",
+    "name": "Gangothri Hospital",
+    "shortName": "Gangothri",
+    "address": "Outer Ring Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9162878,
+      "lng": 77.6138218
+    },
+    "distance": 4.8,
+    "eta": 7,
+    "trafficStatus": "clear",
+    "bedAvailability": 40,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-32",
+    "name": "Gayathri Hospital, Bengaluru Urban",
+    "shortName": "Gayathri",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9744053,
+      "lng": 77.5426819
+    },
+    "distance": 1.6,
+    "eta": 9,
+    "trafficStatus": "moderate",
+    "bedAvailability": 38,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-33",
+    "name": "GM Hospital",
+    "shortName": "GM",
+    "address": "8th Main, 3rd Stage",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9929463,
+      "lng": 77.5386927
+    },
+    "distance": 2.3,
+    "eta": 8,
+    "trafficStatus": "heavy",
+    "bedAvailability": 27,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-34",
+    "name": "Greenview Medical Center",
+    "shortName": "Greenview Medical Center",
+    "address": "14th Main Rd, opposite Agara Lake, Sector 5, 1st Sector, HSR Layout",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9191813,
+      "lng": 77.6381379
+    },
+    "distance": 5.9,
+    "eta": 6,
+    "trafficStatus": "heavy",
+    "bedAvailability": 44,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-35",
+    "name": "Hair Loss Treatment in Bangalore - Hairline International",
+    "shortName": "Hair Loss Treatment in Bangalore - Hairline International",
+    "address": "MCC Tower, Opposite Sigma Tech Park, Varthur Kodi, Varthur Main Rd, Ramagondanahalli, Whitefield",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9566858,
+      "lng": 77.7419283
+    },
+    "distance": 4.8,
+    "eta": 5,
+    "trafficStatus": "heavy",
+    "bedAvailability": 67,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-36",
+    "name": "HAL Hospital",
+    "shortName": "HAL",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9623685,
+      "lng": 77.6664034
+    },
+    "distance": 4.7,
+    "eta": 9,
+    "trafficStatus": "moderate",
+    "bedAvailability": 40,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-37",
+    "name": "Jeevika Hospital",
+    "shortName": "Jeevika",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9659074,
+      "lng": 77.7025531
+    },
+    "distance": 6,
+    "eta": 10,
+    "trafficStatus": "heavy",
+    "bedAvailability": 76,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-38",
+    "name": "Karanth Speciality Hospital",
+    "shortName": "Karanth",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9160081,
+      "lng": 77.6193573
+    },
+    "distance": 3.6,
+    "eta": 5,
+    "trafficStatus": "clear",
+    "bedAvailability": 52,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-39",
+    "name": "Life Care Hospital",
+    "shortName": "Life Care",
+    "address": "Maruthi Nagar Main Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9239736,
+      "lng": 77.6133232
+    },
+    "distance": 4.1,
+    "eta": 12,
+    "trafficStatus": "slow",
+    "bedAvailability": 67,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-40",
+    "name": "Live100",
+    "shortName": "Live100",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.8791713,
+      "lng": 77.6454925
+    },
+    "distance": 1.6,
+    "eta": 9,
+    "trafficStatus": "slow",
+    "bedAvailability": 79,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-41",
+    "name": "Maharaja Agrasen Hospital, Bengaluru Urban",
+    "shortName": "Maharaja Agrasen",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.915903,
+      "lng": 77.5550223
+    },
+    "distance": 5.6,
+    "eta": 7,
+    "trafficStatus": "clear",
+    "bedAvailability": 25,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-42",
+    "name": "MEDSOL Hospital",
+    "shortName": "MEDSOL",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9309944,
+      "lng": 77.4929837
+    },
+    "distance": 3.9,
+    "eta": 11,
+    "trafficStatus": "heavy",
+    "bedAvailability": 31,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-43",
+    "name": "Metro Hospital",
+    "shortName": "Metro",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.8915893,
+      "lng": 77.560715
+    },
+    "distance": 3.6,
+    "eta": 13,
+    "trafficStatus": "moderate",
+    "bedAvailability": 78,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-44",
+    "name": "Nayak Hospital, Gayathri Nagar",
+    "shortName": "Nayak",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9993857,
+      "lng": 77.5606403
+    },
+    "distance": 3.3,
+    "eta": 8,
+    "trafficStatus": "slow",
+    "bedAvailability": 21,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-45",
+    "name": "Netradhama Hospital",
+    "shortName": "Netradhama",
+    "address": "Kanakapura Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9253024,
+      "lng": 77.5774064
+    },
+    "distance": 5.9,
+    "eta": 8,
+    "trafficStatus": "heavy",
+    "bedAvailability": 73,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-46",
+    "name": "Nmpc Hospital",
+    "shortName": "Nmpc",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 13.0224158,
+      "lng": 77.6580401
+    },
+    "distance": 2.2,
+    "eta": 5,
+    "trafficStatus": "moderate",
+    "bedAvailability": 41,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-47",
+    "name": "P.D. Hinduja Sindhi Hospital",
+    "shortName": "P.D. Hinduja Sindhi",
+    "address": "Bangalore",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9644407,
+      "lng": 77.5926745
+    },
+    "distance": 4.1,
+    "eta": 11,
+    "trafficStatus": "clear",
+    "bedAvailability": 73,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-48",
+    "name": "Parimala Health Care",
+    "shortName": "Parimala Health Care",
+    "address": "Bannerghatta Road",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9003193,
+      "lng": 77.6008061
+    },
+    "distance": 4.9,
+    "eta": 10,
+    "trafficStatus": "clear",
+    "bedAvailability": 27,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "hosp-49",
+    "name": "Parimala Health Care",
+    "shortName": "Parimala Health Care",
+    "address": "Bannerghatta Road, Near Kalyani Kala Mantap, Bilekahalli, 2nd Cross Rd,, Ram Shetty Nagar, Bilekahalli",
+    "specialties": [
+      "Emergency"
+    ],
+    "coordinates": {
+      "lat": 12.9009278,
+      "lng": 77.5986641
+    },
+    "distance": 2.4,
+    "eta": 7,
+    "trafficStatus": "slow",
+    "bedAvailability": 25,
+    "emergencyAvailable": true,
+    "svgPosition": {
+      "x": 0,
+      "y": 0
+    }
+  }
+]

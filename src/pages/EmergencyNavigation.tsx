@@ -9,14 +9,16 @@ import {
   X, Zap, Brain, Radio
 } from 'lucide-react';
 
-import BangaloreMap from '../components/map/BangaloreMap';
+import LeafletMap from '../components/map/LeafletMap';
 import RouteAlertModal from '../components/emergency/RouteAlertModal';
 import SimulationTimeline from '../components/simulation/SimulationTimeline';
 
-import { mockHospitals } from '../data/mockHospitals';
+import realHospitalsJson from '../data/hospitals.json';
+import { fetchOSRMRoute, type OSRMRouteResult } from '../services/osrm';
 import { mockRoutes } from '../data/mockRoutes';
-import { mockSignals } from '../data/mockSignals';
 import type { AmbulanceState, SimulationStep, RouteAlert, Hospital, Route } from '../types';
+
+const realHospitals = realHospitalsJson as unknown as Hospital[];
 
 // ── Simulation steps ───────────────────────────────────────────
 const buildSimSteps = (): SimulationStep[] => [
@@ -43,7 +45,7 @@ const routeAlert: RouteAlert = {
   timeSaved: 4,
 };
 
-const ambulanceInitPos = { x: 165, y: 330 };
+const ambulanceInitPos = { lat: 12.9716, lng: 77.5946 }; // Central Bangalore (MG Road)
 
 // ─────────────────────────────────────────────────────────────
 // Sub-components (inline for locality)
@@ -338,21 +340,42 @@ const DemoControl: React.FC<{
 // Main Page
 // ─────────────────────────────────────────────────────────────
 const EmergencyNavigation: React.FC = () => {
-  const [selectedHospitalId, setSelectedHospitalId] = useState<string>('apollo');
+  const [selectedHospitalId, setSelectedHospitalId] = useState<string>(realHospitals[0]?.id ?? 'hosp-0');
   const [selectedRouteId, setSelectedRouteId] = useState<string>('route-a');
   const [popupHospitalId, setPopupHospitalId] = useState<string | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
   const [simSteps, setSimSteps] = useState<SimulationStep[]>(buildSimSteps());
   const [simStep, setSimStep] = useState(-1);
   const [showAlert, setShowAlert] = useState(false);
-  const [animateRoute, setAnimateRoute] = useState(false);
   const [ambulancePos, setAmbulancePos] = useState(ambulanceInitPos);
   const [eta, setEta] = useState(12);
+  const [osrmRoute, setOsrmRoute] = useState<OSRMRouteResult | null>(null);
   const simRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const selectedHospital = mockHospitals.find(h => h.id === selectedHospitalId) ?? mockHospitals[0];
+  const selectedHospital = realHospitals.find((h: any) => h.id === selectedHospitalId) ?? realHospitals[0];
   const selectedRoute = mockRoutes.find(r => r.id === selectedRouteId) ?? mockRoutes[0];
-  const popupHospital = popupHospitalId ? mockHospitals.find(h => h.id === popupHospitalId) : null;
+  const popupHospital = popupHospitalId ? realHospitals.find((h: any) => h.id === popupHospitalId) : null;
+
+  // Fetch OSRM Route when hospital or ambulance moves
+  useEffect(() => {
+    if (!selectedHospital) return;
+    
+    let isMounted = true;
+    const fetchRoute = async () => {
+      const result = await fetchOSRMRoute(
+        ambulancePos,
+        { lat: selectedHospital.coordinates.lat, lng: selectedHospital.coordinates.lng }
+      );
+      if (isMounted && result) {
+        setOsrmRoute(result);
+        setEta(Math.ceil(result.duration / 60)); // Update ETA based on real route
+      }
+    };
+    
+    fetchRoute();
+    
+    return () => { isMounted = false; };
+  }, [selectedHospitalId, ambulancePos.lat, ambulancePos.lng]);
 
   const ambulanceState: AmbulanceState = {
     id: 'AMB-102',
@@ -361,7 +384,7 @@ const EmergencyNavigation: React.FC = () => {
     isEmergencyActive: true,
     selectedHospitalId,
     selectedRouteId,
-    svgPosition: ambulancePos,
+    svgPosition: { x: 0, y: 0 },
   };
 
   // ── Simulation ──────────────────────────────────────────────
@@ -374,12 +397,12 @@ const EmergencyNavigation: React.FC = () => {
     setSimSteps(updated);
     setSimStep(idx);
 
-    if (idx === 2) { setAnimateRoute(true); setTimeout(() => setAnimateRoute(false), 1500); }
+    if (idx === 2) { /* fetch routes */ }
     if (idx === 4) { setSelectedRouteId('route-a'); }
-    if (idx === 6) { setAmbulancePos({ x: 230, y: 315 }); setEta(11); }
+    if (idx === 6) { setAmbulancePos({ lat: 12.9730, lng: 77.5960 }); setEta(11); }
     if (idx === 8) { setShowAlert(true); return; }
-    if (idx === 9) { setSelectedRouteId('route-b'); setAnimateRoute(true); setTimeout(() => setAnimateRoute(false), 1500); setEta(12); }
-    if (idx === 10) { setAmbulancePos({ x: 280, y: 300 }); setEta(8); }
+    if (idx === 9) { setSelectedRouteId('route-b'); setEta(12); }
+    if (idx === 10) { setAmbulancePos({ lat: 12.9750, lng: 77.5980 }); setEta(8); }
 
     const delay = idx < 3 ? 1800 : 2200;
     simRef.current = setTimeout(() => advanceStep(idx + 1, updated), delay);
@@ -405,8 +428,7 @@ const EmergencyNavigation: React.FC = () => {
       status: i < 9 ? 'completed' as const : i === 9 ? 'active' as const : 'pending' as const,
     }));
     setSimSteps(upd); setSimStep(9);
-    setSelectedRouteId('route-b'); setAnimateRoute(true);
-    setTimeout(() => setAnimateRoute(false), 1500); setEta(12);
+    setSelectedRouteId('route-b'); setEta(12);
     simRef.current = setTimeout(() => advanceStep(10, upd), 2200);
   };
 
@@ -426,17 +448,14 @@ const EmergencyNavigation: React.FC = () => {
   return (
     <div className="relative flex-1 overflow-hidden page-enter" style={{ background: '#242f3e' }}>
       {/* ── Full-screen map ── */}
-      <BangaloreMap
-        selectedRoute={selectedRoute}
-        allRoutes={mockRoutes}
-        hospitals={mockHospitals}
-        signals={mockSignals}
+      <LeafletMap
         ambulancePos={ambulancePos}
-        showAllRoutes
-        animateRoute={animateRoute}
-        onHospitalClick={handleHospitalClick}
+        hospitals={realHospitals as any}
         selectedHospitalId={selectedHospitalId}
-        className="absolute inset-0 w-full h-full"
+        onHospitalClick={handleHospitalClick}
+        osrmRouteCoords={osrmRoute?.coordinates ?? []}
+        className="absolute inset-0 w-full h-full z-0"
+        theme="dark" // Matches the dark app theme better
       />
 
       {/* ── Floating: Emergency info card (top-left) ── */}
@@ -467,7 +486,7 @@ const EmergencyNavigation: React.FC = () => {
         allRoutes={mockRoutes}
         selectedRouteId={selectedRouteId}
         onSelectRoute={setSelectedRouteId}
-        onNavigate={() => { setAnimateRoute(true); setTimeout(() => setAnimateRoute(false), 1500); }}
+        onNavigate={() => {}}
       />
 
       {/* ── Floating: Demo control (bottom-left) ── */}
